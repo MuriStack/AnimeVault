@@ -1,0 +1,2 @@
+/animelist-web-1: unless-stopped
+/animelist-db-1: unless-stopped
