@@ -1,0 +1,61 @@
+[
+    {
+        "Name": "animelist-net",
+        "Id": "0a4ba668d0f9c0a90724b29022ea98b9a342a336b212202f98a89eebaf016541",
+        "Created": "2026-12-06T18:43:03.474206092-03:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.20.0.0/16",
+                    "Gateway": "172.20.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "137df2e4f08b30d0fd046f1ca1f58bf9e4c0f124185370446042768bfbefb1e5",
+            "com.docker.compose.network": "animelist-net",
+            "com.docker.compose.project": "animelist",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "09b09b49d073379d8442b87b7b3de307b880d4cb0c05f74b06b7fc3d4a8cecff": {
+                "Name": "animelist-web-1",
+                "EndpointID": "013396b60f1077d263211f2b90a0c3298d7b3318e9ef7b5e842d1eff5eace381",
+                "MacAddress": "b6:7b:12:b8:58:d6",
+                "IPv4Address": "172.20.0.3/16",
+                "IPv6Address": ""
+            },
+            "a64a3d68c6704d004cd879db09d20478e81e476e9130576af0472ab537aa7a3e": {
+                "Name": "animelist-db-1",
+                "EndpointID": "531392dddc457edde988481039e2757f2cbeb1dec7239e2f2bdb0f663e755fdf",
+                "MacAddress": "9a:b3:3d:a6:cd:2e",
+                "IPv4Address": "172.20.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.20.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
