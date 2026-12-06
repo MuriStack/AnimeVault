@@ -1,3 +1,4 @@
+
 # Entrega do Trabalho Final
 
 ## Equipe
@@ -15,7 +16,13 @@
 
 Saída de `docker compose ps`:
 
-_Pendente._
+```text
+NAME              IMAGE                COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+animelist-db-1    postgres:16-alpine   "docker-entrypoint.s…"   db        39 minutes ago   Up 39 minutes (healthy)   5432/tcp
+animelist-web-1   animelist-web:1.0    "sh /app/entrypoint.…"   web       39 minutes ago   Up 39 minutes             0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp
+```
+
+Aplicação acessível em `http://localhost:8001`.
 
 ## 2. Agendamento
 
