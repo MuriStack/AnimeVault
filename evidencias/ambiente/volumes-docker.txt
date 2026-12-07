@@ -1,3 +1,0 @@
-DRIVER    VOLUME NAME
-local     animelist_media
-local     animelist_pgdata
