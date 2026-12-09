@@ -9,10 +9,10 @@
 
 | Integrante | Matrícula |
 |---|---|
-| Murilo | preencher |
-| Miguel | preencher |
-| Caio | preencher |
-| Wilson | preencher |
+| Murilo Maciel Belizario | 20251321000008 |
+| Miguel Avila Freitas | 20251321000031 |
+| Caio Salgado Marques | 20251321000036 |
+| Francisco Wilson Barbosa Souza | 20251321000082 |
 
 **Projeto:** AnimeList.
 
@@ -71,7 +71,6 @@ Relatório: [restauracao.md](restauracao.md). Evidências: [terminal](../evidenc
 
 ## 7. Pendências administrativas
 
-- [ ] Preencher as matrículas dos integrantes.
 - [ ] Compartilhar a pasta backups-animelist com o professor como leitor.
 - [ ] Colar o link de compartilhamento acima.
 - [ ] Enviar este documento pelo canal indicado pelo professor.
