@@ -2,39 +2,62 @@
 
 ## Visão geral
 
-O AnimeVault utiliza Docker Compose para executar a aplicação web e o banco de dados em containers separados.
+O AnimeList utiliza Docker Compose para executar a aplicação web e o banco de dados em containers separados, conectados por uma rede bridge própria.
+
+```mermaid
+flowchart TB
+    navegador["Navegador<br/>localhost:8001"]
+    subgraph docker["Docker Compose — animelist"]
+      subgraph rede["Rede bridge: animelist-net"]
+        web["web<br/>Django + Gunicorn<br/>porta interna 8000"]
+        db["db<br/>PostgreSQL 16<br/>porta interna 5432"]
+      end
+      media[("Volume animelist_media")]
+      pg[("Volume animelist_pgdata")]
+      web --- media
+      db --- pg
+    end
+    navegador -->|"porta publicada 8001 → 8000"| web
+    web -->|"DB_HOST=db:5432"| db
+```
 
 ## Serviços
 
 ### Web
-- Tecnologia: Django e Gunicorn
-- Container: animelist-web-1
-- Porta interna: 8000
-- Porta externa: 8001
-- Responsável por executar a aplicação.
+- Serviço: web; container: animelist-web-1.
+- Tecnologias: Django e Gunicorn.
+- Porta interna: 8000; porta publicada no host: 8001.
+- Volume animelist_media montado em /app/media.
+- Política de reinício: unless-stopped.
 
 ### Banco de dados
-- Tecnologia: PostgreSQL 16
-- Container: animelist-db-1
-- Porta interna: 5432
-- Não possui porta publicada no computador.
-- Responsável por armazenar os dados da aplicação.
+- Serviço: db; container: animelist-db-1.
+- Tecnologia: PostgreSQL 16.
+- Porta interna: 5432, sem publicação no host.
+- Volume animelist_pgdata montado em /var/lib/postgresql/data.
+- Healthcheck com pg_isready.
+- Política de reinício: unless-stopped.
 
-## Rede
+## Rede e comunicação
 
-- Nome: animelist-net
-- Tipo: bridge
-- Conecta os serviços web e db.
+- Nome: animelist-net.
+- Driver: bridge.
+- Os serviços web e db estão conectados à mesma rede.
+- A aplicação acessa o banco pelo nome do serviço db, na porta 5432. O DNS interno do Docker resolve esse nome.
 
-## Volumes
+## Persistência
 
-- animelist_pgdata: armazena os dados do PostgreSQL.
-- animelist_media: armazena as imagens enviadas à aplicação.
+| Volume | Conteúdo |
+|---|---|
+| animelist_pgdata | Dados do PostgreSQL |
+| animelist_media | Imagens enviadas pela aplicação |
 
-## Comunicação
+Os dados persistem quando os containers são removidos com docker compose down. A opção docker compose down -v também remove os volumes e apaga os dados persistidos.
 
-O serviço web acessa o banco de dados pelo nome `db`, utilizando a porta 5432, dentro da rede Docker.
+## Segurança
 
-## Recuperação
+As credenciais e a chave do Django ficam no arquivo local .env, ignorado pelo Git e pelo Docker build. O banco não publica a porta 5432 no host; somente a aplicação web publica a porta 8001.
 
-O projeto prevê backups do banco de dados, das imagens e dos arquivos do projeto, permitindo restaurar o ambiente em caso de perda.
+## Backup e recuperação
+
+O backup inclui banco.sql, media.tar.gz e projeto.tar.gz. O pacote é armazenado localmente e enviado ao Google Drive com rclone. Consulte [Restauração R10](restauracao.md).
