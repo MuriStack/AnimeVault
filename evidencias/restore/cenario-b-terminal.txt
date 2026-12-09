@@ -1,0 +1,197 @@
+Script started on 2026-12-09 18:11:33-03:00 [COMMAND="bash /tmp/cenario_b.sh antes" <not executed on terminal>]
+================================================================
+ CENÁRIO B - ETAPA 1: sistema no ar, ANTES do desastre
+
+fcowi@Wilson:~/AnimeVault$ date
+Wed Dec  9 18:11:33 -03 2026
+
+fcowi@Wilson:~/AnimeVault$ docker compose ps
+NAME              IMAGE                COMMAND                  SERVICE   CREATED      STATUS                        PORTS
+animelist-db-1    postgres:16-alpine   "docker-entrypoint.s…"   db        2 days ago   Up About a minute (healthy)   5432/tcp
+animelist-web-1   animelist-web:1.0    "sh /app/entrypoint.…"   web       2 days ago   Up About a minute             0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp
+
+fcowi@Wilson:~/AnimeVault$ docker volume ls | grep animelist
+local     animelist_media
+local     animelist_pgdata
+
+fcowi@Wilson:~/AnimeVault$ docker compose exec -T web python manage.py shell < contagem.py
+
+usuarios=6 animes=24 itens_lista=42 resenhas=4 capas_no_banco=4 arquivos_em_media=4
+  capas/animevault-cenario-b.png -> OK
+  capas/teste-restore-alfa.png -> OK
+  capas/teste-restore-beta.png -> OK
+  capas/teste-restore-gama.png -> OK
+
+Script done on 2026-12-09 18:11:35-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-12-09 18:11:41-03:00 [COMMAND="bash /tmp/cenario_b.sh backup" <not executed on terminal>]
+================================================================
+ CENÁRIO B - ETAPA 2: backup completo
+
+fcowi@Wilson:~/AnimeVault$ date
+Wed Dec  9 18:11:41 -03 2026
+
+fcowi@Wilson:~/AnimeVault$ ./scripts/backup.sh
+[2026-12-09 18:11:42] ==== Backup de animelist iniciado ====
+[2026-12-09 18:11:42] 1/5 Banco: exportando com pg_dump...
+[2026-12-09 18:11:43]     banco.sql: 52K
+[2026-12-09 18:11:43] 2/5 Imagens: compactando o volume animelist_media...
+[2026-12-09 18:11:44]     media.tar.gz: 20K
+[2026-12-09 18:11:44] 3/5 Projeto: código, compose, Dockerfile e .env...
+[2026-12-09 18:11:44]     projeto.tar.gz: 5.7M
+[2026-12-09 18:11:44] 4/5 Empacotando e aplicando retenção (manter os 7 mais recentes)...
+[2026-12-09 18:11:45]     criado: backups/backup_animelist_2026-12-09_1811.tar.gz (5.8M)
+[2026-12-09 18:11:45] 5/5 Google Drive...
+[2026-12-09 18:11:45] AVISO: envio ao Google Drive ainda não configurado (veja o TODO em backup.sh)
+[2026-12-09 18:11:45] ==== Backup concluído: backups/backup_animelist_2026-12-09_1811.tar.gz ====
+
+fcowi@Wilson:~/AnimeVault$ ls -lh backups/
+total 5.8M
+-rw-r--r-- 1 fcowi fcowi  39K Dec  7 00:55 backup_animelist_2026-12-07_0055.tar.gz
+-rw-r--r-- 1 fcowi fcowi 5.8M Dec  9 18:11 backup_animelist_2026-12-09_1811.tar.gz
+
+fcowi@Wilson:~/AnimeVault$ tar tzf $(ls -t backups/*.tar.gz | head -1)
+backup_animelist_2026-12-09_1811/
+backup_animelist_2026-12-09_1811/LEIAME.txt
+backup_animelist_2026-12-09_1811/projeto.tar.gz
+backup_animelist_2026-12-09_1811/media.tar.gz
+backup_animelist_2026-12-09_1811/banco.sql
+
+Script done on 2026-12-09 18:11:45-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-12-09 18:11:45-03:00 [COMMAND="bash /tmp/cenario_b.sh desastre" <not executed on terminal>]
+================================================================
+ CENÁRIO B - ETAPA 3: DESASTRE (apaga containers, rede e volumes)
+
+fcowi@Wilson:~/AnimeVault$ date
+Wed Dec  9 18:11:45 -03 2026
+
+fcowi@Wilson:~/AnimeVault$ docker compose down -v
+ Container animelist-web-1 Stopping 
+ Container animelist-web-1 Stopped 
+ Container animelist-web-1 Removing 
+ Container animelist-web-1 Removed 
+ Container animelist-db-1 Stopping 
+ Container animelist-db-1 Stopped 
+ Container animelist-db-1 Removing 
+ Container animelist-db-1 Removed 
+ Network animelist-net Removing 
+ Volume animelist_pgdata Removing 
+ Volume animelist_media Removing 
+ Volume animelist_pgdata Removed 
+ Volume animelist_media Removed 
+ Network animelist-net Removed 
+
+fcowi@Wilson:~/AnimeVault$ docker volume ls | grep animelist || echo '(nenhum volume animelist: banco e imagens foram apagados)'
+(nenhum volume animelist: banco e imagens foram apagados)
+
+fcowi@Wilson:~/AnimeVault$ curl -s -o /dev/null --max-time 5 http://localhost:8001 && echo 'site respondeu' || echo 'site fora do ar (conexao recusada)'
+site fora do ar (conexao recusada)
+
+Script done on 2026-12-09 18:11:48-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-12-09 18:11:58-03:00 [COMMAND="bash /tmp/cenario_b.sh restore" <not executed on terminal>]
+================================================================
+ CENÁRIO B - ETAPA 4: restore a partir do backup
+
+fcowi@Wilson:~/AnimeVault$ date
+Wed Dec  9 18:11:58 -03 2026
+
+fcowi@Wilson:~/AnimeVault$ BK=$(ls -t backups/*.tar.gz | head -1); echo "backup escolhido: $BK"
+backup escolhido: backups/backup_animelist_2026-12-09_1811.tar.gz
+
+fcowi@Wilson:~/AnimeVault$ ./scripts/restore.sh $BK
+ATENÇÃO: os dados ATUAIS do animelist (banco e imagens) serão SUBSTITUÍDOS por:
+         backup_animelist_2026-12-09_1811.tar.gz
+[2026-12-09 18:11:58] ==== Restore de animelist iniciado ====
+[2026-12-09 18:11:58] 1/5 Abrindo o pacote backup_animelist_2026-12-09_1811.tar.gz...
+    Data .......: 09/12/2026 18:11:44
+    Computador .: Wilson
+[2026-12-09 18:11:58] 2/5 Configuração...
+[2026-12-09 18:11:58]     .env já existe: mantido
+[2026-12-09 18:11:58] 3/5 Banco: subindo o container e esperando ficar pronto...
+ Network animelist-net Creating 
+ Volume animelist_pgdata Creating 
+ Network animelist-net Creating 
+ Volume animelist_pgdata Creating 
+ Volume animelist_pgdata Created 
+ Volume animelist_pgdata Created 
+ Network animelist-net Created 
+ Network animelist-net Created 
+ Container animelist-db-1 Creating 
+ Container animelist-db-1 Created 
+ Container animelist-db-1 Starting 
+ Container animelist-db-1 Started 
+[2026-12-09 18:12:05]     recriando o banco animelist e carregando banco.sql...
+[2026-12-09 18:12:06] 4/5 Imagens: devolvendo o conteúdo do volume animelist_media...
+ Image animelist-web:1.0 Building 
+ Image animelist-web:1.0 Built 
+ Volume animelist_media Creating 
+ Volume animelist_media Creating 
+ Volume animelist_media Created 
+ Volume animelist_media Created 
+ Container animelist-web-run-366abb6050ef Creating 
+ Container animelist-web-run-366abb6050ef Created 
+ Container animelist-web-run-6522900592ce Creating 
+ Container animelist-web-run-6522900592ce Created 
+[2026-12-09 18:12:21]     4 arquivo(s) de imagem restaurado(s)
+[2026-12-09 18:12:21] 5/5 Subindo a aplicação...
+ Container animelist-db-1 Running 
+ Container animelist-web-1 Creating 
+ Container animelist-web-1 Created 
+ Container animelist-db-1 Waiting 
+ Container animelist-db-1 Healthy 
+ Container animelist-web-1 Starting 
+ Container animelist-web-1 Started 
+[2026-12-09 18:12:23] ==== Restore concluído. Acesse http://localhost:8001 ====
+(respondido: SIM)
+
+Script done on 2026-12-09 18:12:23-03:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-12-09 18:12:33-03:00 [COMMAND="bash /tmp/cenario_b.sh depois" <not executed on terminal>]
+================================================================
+ CENÁRIO B - ETAPA 5: conferência DEPOIS do restore
+
+fcowi@Wilson:~/AnimeVault$ date
+Wed Dec  9 18:12:33 -03 2026
+
+fcowi@Wilson:~/AnimeVault$ docker compose ps
+NAME              IMAGE                COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+animelist-db-1    postgres:16-alpine   "docker-entrypoint.s…"   db        36 seconds ago   Up 35 seconds (healthy)   5432/tcp
+animelist-web-1   animelist-web:1.0    "sh /app/entrypoint.…"   web       12 seconds ago   Up 11 seconds             0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp
+
+fcowi@Wilson:~/AnimeVault$ docker volume ls | grep animelist
+local     animelist_media
+local     animelist_pgdata
+
+fcowi@Wilson:~/AnimeVault$ docker compose logs web | grep -iE 'dados iniciais|catálogo|já tem'
+web-1  | >> Carregando dados iniciais (só se o banco estiver vazio)...
+web-1  |    banco já tem dados: nada a carregar
+
+fcowi@Wilson:~/AnimeVault$ docker compose exec -T db sh -c 'psql -U $POSTGRES_USER -d $POSTGRES_DB -c "\dt"'
+                    List of relations
+ Schema |            Name            | Type  |   Owner   
+--------+----------------------------+-------+-----------
+ public | animes_anime               | table | animelist
+ public | animes_anime_generos       | table | animelist
+ public | animes_genero              | table | animelist
+ public | animes_itemlista           | table | animelist
+ public | animes_resenha             | table | animelist
+ public | auth_group                 | table | animelist
+ public | auth_group_permissions     | table | animelist
+ public | auth_permission            | table | animelist
+ public | auth_user                  | table | animelist
+ public | auth_user_groups           | table | animelist
+ public | auth_user_user_permissions | table | animelist
+ public | django_admin_log           | table | animelist
+ public | django_content_type        | table | animelist
+ public | django_migrations          | table | animelist
+ public | django_session             | table | animelist
+(15 rows)
+
+
+fcowi@Wilson:~/AnimeVault$ docker compose exec -T web python manage.py shell < contagem.py
+
+usuarios=6 animes=24 itens_lista=42 resenhas=4 capas_no_banco=4 arquivos_em_media=4
+  capas/animevault-cenario-b.png -> OK
+  capas/teste-restore-alfa.png -> OK
+  capas/teste-restore-beta.png -> OK
+  capas/teste-restore-gama.png -> OK
+
+Script done on 2026-12-09 18:12:38-03:00 [COMMAND_EXIT_CODE="0"]
