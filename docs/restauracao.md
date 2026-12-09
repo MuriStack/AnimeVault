@@ -33,11 +33,11 @@ Uso: `./scripts/restore.sh backups/backup_animelist_AAAA-MM-DD_HHMM.tar.gz` (ped
 | 5/5 | Sobe o `web` de novo | O sistema volta a responder em `http://localhost:8001` |
 
 Se o arquivo não estiver na pasta `backups/`, o script tenta baixá-lo do Google Drive com o `rclone`, usando a variável
-`RCLONE_DESTINO` do `.env` (configurada no R9).
+`RCLONE_DESTINO` do `.env` (no modelo do professor: `RCLONE_DESTINO=gdrive:backups-animelist`, configurada no R9).
 
 ## 4. Cenário B: "Perdemos os volumes"
 
-Antes do teste foi cadastrado um anime novo **com capa**: *AnimeVault: Cenario B*, com nota 10 e uma resenha da equipe.
+Antes do teste foi cadastrado um anime de teste **com capa**: *AnimeVault: Cenario B*, com nota 10 e uma resenha.
 
 | # | Horário | Comando | Resultado |
 |:---:|:---:|---|---|
@@ -60,6 +60,13 @@ Antes do teste foi cadastrado um anime novo **com capa**: *AnimeVault: Cenario B
 | Capa do *AnimeVault: Cenario B* abre no navegador | ✅ | ✅ |
 
 **✅ Resultado esperado alcançado:** o sistema voltou com os mesmos dados **e** as mesmas imagens de antes.
+
+Para conferir os números antes e depois, sem nenhum script extra:
+
+```bash
+docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT (SELECT count(*) FROM animes_anime) AS animes, (SELECT count(*) FROM animes_itemlista) AS itens_lista, (SELECT count(*) FROM animes_resenha) AS resenhas, (SELECT count(*) FROM auth_user) AS usuarios;"'
+docker compose exec -T web sh -c 'find /app/media -type f | wc -l'     # arquivos de imagem no volume
+```
 
 ## 5. Evidências
 
@@ -91,7 +98,7 @@ E no navegador: os cadastros da equipe estão lá e **as imagens abrem**.
 - O pacote de backup leva uma cópia do `.env` (com as senhas). Por isso a pasta `backups/` está no `.gitignore` e o arquivo nunca vai para o GitHub.
 - **Cenário C (bônus, "computador novo")**: depende do backup já estar no Google Drive (R9). Quando o envio estiver funcionando, o restore pode baixar o arquivo direto do Drive com `./scripts/restore.sh <nome-do-backup>.tar.gz`.
 
-## 8. Perguntas que a banca pode fazer
+## 8. Perguntas que a banca pode faze
 
 **O que aconteceria se o backup guardasse só o banco?**
 O banco voltaria apontando para arquivos como `capas/animevault-cenario-b.png` que não existem mais no volume de imagens:
