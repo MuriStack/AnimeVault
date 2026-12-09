@@ -46,13 +46,20 @@ _Pendente._
 
 ## 4. Restore
 
-Data do teste: ____/____/2026
+Data do teste: 09/12/2026
 
-Cenário realizado: A/B/C
+Cenário realizado: B ("Perdemos os volumes": `docker compose down -v` → `restore.sh`)
 
 Evidências:
 
-_Pendente._
+| Item | Antes do desastre | Depois do restore |
+|---|:---:|:---:|
+| Animes / itens nas listas / resenhas | 24 / 42 / 4 | 24 / 42 / 4 |
+| Imagens no volume `animelist_media` | 4 | 4 |
+
+- Passo a passo e resultado: [`docs/restauracao.md`](restauracao.md)
+- Sessão do terminal com data e hora: [`evidencias/restore/cenario-b-terminal.txt`](../evidencias/restore/cenario-b-terminal.txt)
+- Prints do navegador antes e depois: [`evidencias/restore/prints/`](../evidencias/restore/prints)
 
 ## 5. Em poucas linhas
 
@@ -66,4 +73,6 @@ _Pendente._
 
 **O que aconteceria se o backup guardasse só o banco?**
 
-_Pendente._
+O restore devolveria os cadastros, mas o banco apontaria para imagens (como `capas/animevault-cenario-b.png`) que não
+existem mais no volume `animelist_media`: as capas ficariam quebradas. E numa máquina nova faltaria o `.env`, com as
+senhas. Por isso o backup guarda as três partes: `banco.sql`, `media.tar.gz` e `projeto.tar.gz`.
