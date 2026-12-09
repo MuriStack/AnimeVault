@@ -38,17 +38,17 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$PASTA_BACKUPS" "$PASTA_PROJETO/logs" "$TMP/$NOME"
 
-# -----------------------------------------------------------------------------
 enviar_para_drive() {
-  # TODO (equipe): depois de configurar o rclone (guia-google-drive.md):
-  #   1. apague a linha "log AVISO ... return 0" logo abaixo;
-  #   2. descomente as duas linhas do rclone e troque ______ pela variável
-  #      do .env que guarda o destino no Drive.
-  log "AVISO: envio ao Google Drive ainda não configurado (veja o TODO em backup.sh)"; return 0
-  # rclone copy "$1" ______ --log-level INFO
-  # log "    no Drive agora: $(rclone lsf ______ | grep -c "^backup_${PROJETO}_") backup(s)"
+  if [ -z "${RCLONE_DESTINO:-}" ]; then
+    log "ERRO: destino do Google Drive não configurado"
+    return 1
+  fi
+
+  rclone copy "$1" "$RCLONE_DESTINO" --log-level INFO
+
+  TOTAL=$(rclone lsf "$RCLONE_DESTINO" | grep -c "^backup_${PROJETO}_" || true)
+  log "    no Drive agora: $TOTAL backup(s)"
 }
-# -----------------------------------------------------------------------------
 
 log "==== Backup de $PROJETO iniciado ===="
 
