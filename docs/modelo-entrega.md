@@ -1,78 +1,77 @@
+# Entrega do Trabalho Final — AnimeList
 
-# Entrega do Trabalho Final
+**Disciplina:** Administração de Servidores — IFCE Campus Maranguape  
+**Professor:** Alisson  
+**Data limite:** 11/12/2026  
+**Repositório:** https://github.com/MuriStack/AnimeVault
 
 ## Equipe
 
-| Nome | Matrícula |
+| Integrante | Matrícula |
 |---|---|
-| Murilo | |
-| Miguel | |
-| Caio | |
-| Wilson | |
+| Murilo | preencher |
+| Miguel | preencher |
+| Caio | preencher |
+| Wilson | preencher |
 
-**Projeto escolhido:** AnimeList
+**Projeto:** AnimeList.
 
-## 1. Ambiente
+## 1. Ambiente e arquitetura (R1–R6)
 
-Saída de `docker compose ps`:
+A aplicação utiliza dois serviços Docker Compose: web (Django + Gunicorn, porta interna 8000 e host 8001) e db (PostgreSQL 16, porta interna 5432 sem publicação no host). Ambos estão na rede bridge animelist-net e usam restart unless-stopped. Os volumes nomeados são animelist_pgdata e animelist_media. As credenciais ficam no .env, ignorado pelo Git e pelo Docker build.
 
-```text
-NAME              IMAGE                COMMAND                  SERVICE   CREATED          STATUS                    PORTS
-animelist-db-1    postgres:16-alpine   "docker-entrypoint.s…"   db        39 minutes ago   Up 39 minutes (healthy)   5432/tcp
-animelist-web-1   animelist-web:1.0    "sh /app/entrypoint.…"   web       39 minutes ago   Up 39 minutes             0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp
-```
+Aplicação: http://localhost:8001. Evidências: [ambiente R1–R6](../evidencias/ambiente/prints/).
 
-Aplicação acessível em `http://localhost:8001`.
+## 2. Backup completo (R7)
 
-## 2. Agendamento
+O scripts/backup.sh cria um pacote datado contendo banco.sql (pg_dump), media.tar.gz (volume de imagens), projeto.tar.gz (código e configuração, incluindo .env) e LEIAME.txt. A retenção local padrão mantém os sete backups mais recentes. Evidências: [backup R7](../evidencias/backup/prints/).
 
-Saída de `crontab -l`:
+## 3. Agendamento (R8)
 
-_Pendente._
+A crontab instalada executa diariamente às 02:00:
 
-Últimas linhas de `logs/backup.log`:
+    0 2 * * * /home/belizario/Documentos/Estudos/AnimeVault/scripts/backup.sh >> /home/belizario/Documentos/Estudos/AnimeVault/logs/backup.log 2>&1
 
-_Pendente._
+O teste temporário de dois em dois minutos ocorreu em 09/12/2026, com execuções registradas às 18:10, 18:12 e 18:14. Depois, a crontab foi alterada para 02:00. Evidências: [cron R8](../evidencias/cron/). O log é local e não é versionado. O computador precisa estar ligado e sem suspensão no horário agendado.
 
-## 3. Google Drive
+## 4. Google Drive (R9)
 
-Link da pasta compartilhada com o professor:
+O backup envia o pacote ao destino rclone configurado no .env como RCLONE_DESTINO=gdrive:backups-animelist.
 
-_Pendente._
+Teste confirmado em 09/12/2026 às 19:09: arquivo backup_animelist_2026-12-09_1909.tar.gz, tamanho listado de 9.615.233 bytes. O script informou transferência de 100%, e rclone ls confirmou o arquivo no destino. Captura: [R9-1-backup-no-google-drive.png](../evidencias/google-drive/R9-1-backup-no-google-drive.png).
 
-Saída de `rclone ls gdrive:backups-animelist`:
+**Link da pasta compartilhada com o professor:** preencher depois de compartilhar a pasta como leitor. Não publicar credenciais OAuth, tokens ou rclone.conf.
 
-_Pendente._
+## 5. Restauração completa (R10)
 
-## 4. Restore
+Em 09/12/2026 foi realizado o cenário B: docker compose down -v removeu containers, rede e volumes; em seguida, restore.sh recuperou o banco e as imagens.
 
-Data do teste: 09/12/2026
+| Dado | Antes | Depois |
+|---|---:|---:|
+| Usuários | 6 | 6 |
+| Animes | 24 | 24 |
+| Itens nas listas | 42 | 42 |
+| Resenhas | 4 | 4 |
+| Capas no banco | 4 | 4 |
+| Arquivos de mídia | 4 | 4 |
 
-Cenário realizado: B ("Perdemos os volumes": `docker compose down -v` → `restore.sh`)
+Relatório: [restauracao.md](restauracao.md). Evidências: [terminal](../evidencias/restore/cenario-b-terminal.txt) e [prints antes/depois](../evidencias/restore/prints/).
 
-Evidências:
+**Nota de precisão:** o cenário B usou o backup local de 18:11. O envio ao Drive foi validado separadamente às 19:09. Não afirmar que o cenário B foi restaurado a partir do Drive.
 
-| Item | Antes do desastre | Depois do restore |
-|---|:---:|:---:|
-| Animes / itens nas listas / resenhas | 24 / 42 / 4 | 24 / 42 / 4 |
-| Imagens no volume `animelist_media` | 4 | 4 |
+## 6. Respostas técnicas
 
-- Passo a passo e resultado: [`docs/restauracao.md`](restauracao.md)
-- Sessão do terminal com data e hora: [`evidencias/restore/cenario-b-terminal.txt`](../evidencias/restore/cenario-b-terminal.txt)
-- Prints do navegador antes e depois: [`evidencias/restore/prints/`](../evidencias/restore/prints)
+**O que foi completado em relação aos TODOs?** Foram configuradas as políticas de reinício, o destino rclone e a função de envio no backup, além do cron diário. Backup, envio ao Drive e restauração após remoção dos volumes foram testados.
 
-## 5. Em poucas linhas
+**Maior problema e solução:** a autorização OAuth falhou inicialmente porque a conta não estava cadastrada como usuária de teste do aplicativo. Após adicioná-la no Google Cloud, a autorização foi refeita e o rclone passou a acessar o Drive.
 
-**O que a equipe completou nos TODO e por quê?**
+**O que aconteceria se o backup guardasse só o banco?** Os registros voltariam, mas os arquivos do volume animelist_media não. As capas ficariam quebradas porque o banco guarda os caminhos das imagens, não os arquivos em si.
 
-_Pendente._
+**Regra 3-2-1:** o projeto mantém os dados em execução, um backup local e uma cópia externa no Drive. Isso demonstra a lógica de cópias em locais distintos; a disponibilidade real depende de manter as cópias e credenciais protegidas.
 
-**Qual foi o maior problema e como resolveram?**
+## 7. Pendências administrativas
 
-_Pendente._
-
-**O que aconteceria se o backup guardasse só o banco?**
-
-O restore devolveria os cadastros, mas o banco apontaria para imagens (como `capas/animevault-cenario-b.png`) que não
-existem mais no volume `animelist_media`: as capas ficariam quebradas. E numa máquina nova faltaria o `.env`, com as
-senhas. Por isso o backup guarda as três partes: `banco.sql`, `media.tar.gz` e `projeto.tar.gz`.
+- [ ] Preencher as matrículas dos integrantes.
+- [ ] Compartilhar a pasta backups-animelist com o professor como leitor.
+- [ ] Colar o link de compartilhamento acima.
+- [ ] Enviar este documento pelo canal indicado pelo professor.
