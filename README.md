@@ -60,7 +60,7 @@ O projeto utiliza as seguintes tecnologias:
 
 ## 📌 Status do projeto
 
-🚧 Em desenvolvimento.
+✅ Concluído.
 
 ## 🎓 Instituição
 
