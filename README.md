@@ -42,6 +42,22 @@ O projeto utiliza as seguintes tecnologias:
 | Caio | Automação, Cron e integração com Google Drive |
 | Wilson | Restauração, documentação e testes |
 
+## 📚 Documentação
+
+- [Arquitetura do projeto](docs/arquitetura.md)
+- [Relatório de restauração (R10)](docs/restauracao.md)
+- [Modelo de entrega](docs/modelo-entrega.md)
+- [Roteiro da apresentação](docs/apresentacao.md)
+- [Checklist final](docs/checklist-final.md)
+
+## 📸 Evidências
+
+- [Ambiente e infraestrutura (R1–R6)](evidencias/ambiente/prints/)
+- [Backup completo (R7)](evidencias/backup/prints/)
+- [Agendamento automático (R8)](evidencias/cron/)
+- [Google Drive (R9)](evidencias/google-drive/)
+- [Restauração do sistema (R10)](evidencias/restore/)
+
 ## 📌 Status do projeto
 
 🚧 Em desenvolvimento.
