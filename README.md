@@ -2,56 +2,58 @@
 
 **Organize seus animes, registre suas avaliações e compartilhe suas opiniões.**
 
-O AnimeList é um projeto acadêmico desenvolvido para a disciplina de Administração de Servidores do curso Técnico Integrado em Informática do IFCE — Campus Maranguape.
+O AnimeList é um projeto acadêmico desenvolvido para a disciplina de Administração de Servidores, do curso Técnico Integrado em Informática do IFCE – Campus Maranguape.
 
-A aplicação web usa Django e PostgreSQL para organizar animes, listas pessoais, avaliações, resenhas e o ranking da turma. A infraestrutura é executada com Docker Compose e inclui backup completo, agendamento, cópia externa no Google Drive e restauração testada.
+A aplicação consiste em um sistema web para organização de animes, permitindo o gerenciamento de listas pessoais, avaliações, resenhas e visualização de um ranking da turma.
 
-## Tecnologias
+## ✨ Sobre o projeto
 
-- Python, Django e Gunicorn
-- PostgreSQL 16
-- Docker e Docker Compose
-- Cron
-- rclone e Google Drive
+O projeto utiliza uma aplicação desenvolvida em Django, integrada a um banco de dados PostgreSQL, para oferecer funcionalidades de cadastro e organização de animes.
 
-## Arquitetura
+Além do funcionamento da aplicação, o trabalho envolve a implantação de toda a infraestrutura utilizando Docker, a configuração de backups automatizados e a demonstração da recuperação do sistema após uma situação de perda de dados.
 
-| Componente | Configuração |
+## 🎯 Objetivos
+
+- Implantar a aplicação utilizando Docker e Docker Compose.
+- Separar a aplicação web e o banco de dados em containers.
+- Configurar uma rede própria para comunicação entre os serviços.
+- Implementar backups completos e automatizados.
+- Armazenar os backups no Google Drive.
+- Testar a restauração do sistema e dos dados após um desastre.
+
+## 🛠️ Tecnologias
+
+O projeto utiliza as seguintes tecnologias:
+
+- **Python e Django:** desenvolvimento da aplicação web.
+- **PostgreSQL:** gerenciamento do banco de dados.
+- **Docker:** criação e execução dos containers.
+- **Docker Compose:** gerenciamento dos serviços.
+- **Gunicorn:** servidor de aplicação.
+- **Cron:** agendamento automático dos backups.
+- **rclone:** integração e envio dos backups ao Google Drive.
+
+## 👥 Equipe de desenvolvimento
+
+| Integrante | Responsabilidade |
 |---|---|
-| Aplicação web | Container web, porta interna 8000 / host 8001 |
-| Banco de dados | Container db, PostgreSQL 16, sem porta publicada no host |
-| Rede | animelist-net (bridge) |
-| Volume do banco | animelist_pgdata |
-| Volume de mídia | animelist_media |
+| Murilo | Docker e infraestrutura |
+| Miguel | Desenvolvimento e configuração dos backups |
+| Caio | Automação, Cron e integração com Google Drive |
+| Wilson | Restauração, documentação e testes |
 
-## Backup e recuperação
+## 📌 Status do projeto
 
-O script scripts/backup.sh cria um pacote com banco, imagens e arquivos do projeto, mantém os sete backups locais mais recentes e envia o arquivo ao Google Drive por meio do rclone. O cron está configurado para executar diariamente às 02:00.
+🚧 Em desenvolvimento.
 
-O script scripts/restore.sh recupera banco e imagens a partir de um pacote local ou, se necessário, tenta baixá-lo do destino configurado no rclone.
+## 🎓 Instituição
 
-## Documentação
+**Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE)**
 
-- [Arquitetura](docs/arquitetura.md)
-- [Relatório de restauração R10](docs/restauracao.md)
-- [Modelo de entrega](docs/modelo-entrega.md)
-- [Roteiro da apresentação](docs/apresentacao.md)
-- [Checklist final](docs/checklist-final.md)
+Campus Maranguape
 
-## Evidências
+**Disciplina:** Administração de Servidores
 
-- [Ambiente R1–R6](evidencias/ambiente/prints/)
-- [Backup R7](evidencias/backup/prints/)
-- [Cron R8](evidencias/cron/)
-- [Google Drive R9](evidencias/google-drive/)
-- [Restore R10](evidencias/restore/)
-
-## Equipe
-
-Murilo · Miguel · Caio · Wilson
-
-**Instituição:** IFCE — Campus Maranguape  
-**Disciplina:** Administração de Servidores  
 **Professor:** Alisson
 
 ---
