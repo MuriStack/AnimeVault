@@ -144,7 +144,6 @@ O arquivo aparece na pasta `backups-animelist` do Google Drive com tamanho aprox
 
 **Regra 3-2-1:** o projeto mantém os dados em execução, um backup local e uma cópia externa no Drive. Isso demonstra a lógica de cópias em locais distintos; a disponibilidade real depende de manter as cópias e credenciais protegidas.
 
-## 8. Pendências para a entrega
+## 8. Situação da entrega
 
-- [x] Compartilhar a pasta `backups-animelist` com acesso de leitor por link.
-- [ ] Enviar este documento pelo canal indicado pelo professor.
+Em 10/12/2026, o projeto e este documento foram encaminhados ao professor pelo WhatsApp. **O recebimento da entrega foi confirmado.**
