@@ -1,26 +1,16 @@
 # =============================================================================
-#  Agendamento do backup do AnimeList com o cron
+# Agendamento do backup completo do AnimeList
 #
-#  Formato de cada linha:
-#  ┌───────────── minuto        (0-59)
-#  │ ┌─────────── hora          (0-23)
-#  │ │ ┌───────── dia do mês    (1-31)
-#  │ │ │ ┌─────── mês           (1-12)
-#  │ │ │ │ ┌───── dia da semana (0-7, 0 e 7 = domingo)
-#  │ │ │ │ │
-#  * * * * *  comando
+# Instale com: crontab -e
+# Confira com: crontab -l
 #
-#  Editar a sua crontab:  crontab -e
-#  Ver a sua crontab:     crontab -l
+# A linha cria logs/ antes de abrir o arquivo de log. Isso evita que o
+# redirecionamento impeça o script de iniciar caso a pasta não exista.
+# Substitua /CAMINHO/COMPLETO pelo caminho absoluto da pasta do projeto.
 # =============================================================================
-#
-# TODO (equipe): copie a linha abaixo para a sua crontab (crontab -e), trocando:
-#   - os dois "?" pelo minuto e pela hora da MADRUGADA escolhidos pela equipe
-#     (ex.: 3h30 da manhã -> "30 3")
-#   - /CAMINHO/COMPLETO pelo resultado do comando "pwd" dentro da pasta do projeto
-#
-# ?  ?  *  *  *  /CAMINHO/COMPLETO/scripts/backup.sh >> /CAMINHO/COMPLETO/logs/backup.log 2>&1
-#
-# Para testar sem esperar a madrugada, use temporariamente "a cada 2 minutos"
-# e depois VOLTE para o horário da madrugada:
-# */2 *  *  *  *  /CAMINHO/COMPLETO/scripts/backup.sh >> /CAMINHO/COMPLETO/logs/backup.log 2>&1
+
+# Execução diária às 02:00:
+0 2 * * * mkdir -p /CAMINHO/COMPLETO/logs && /CAMINHO/COMPLETO/scripts/backup.sh >> /CAMINHO/COMPLETO/logs/backup.log 2>&1
+
+# Teste temporário (remova/comente a linha diária enquanto testar):
+# */2 * * * * mkdir -p /CAMINHO/COMPLETO/logs && /CAMINHO/COMPLETO/scripts/backup.sh >> /CAMINHO/COMPLETO/logs/backup.log 2>&1
