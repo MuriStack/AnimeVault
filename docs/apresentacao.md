@@ -9,7 +9,7 @@
 | Murilo | Projeto, arquitetura, Docker e requisitos R1–R6 | 2 min |
 | Miguel | Backup completo R7 e conteúdo do pacote | 1 min 30 s |
 | Caio | Cron R8 e Google Drive R9 | 2 min |
-| Wilson | Restore R10, comparação antes/depois e conclusão | 2 min 30 s |
+| Wilson | Restore R10, registro do terminal e conclusão | 2 min 30 s |
 | Todos | Perguntas | 1–2 min |
 
 ## Sequência
@@ -34,7 +34,7 @@ Avisar que o cron depende de o computador permanecer ligado e sem suspensão.
 
 ### 5. Restore — Wilson
 
-Apresentar o cenário B de 09/12/2026: estado inicial, backup, docker compose down -v, restore.sh e conferência final. Comparar as capturas antes/depois. As contagens foram mantidas: 6 usuários, 24 animes, 42 itens de lista, 4 resenhas e 4 imagens.
+Apresentar a sessão completa do terminal do cenário B de 09/12/2026: estado inicial, backup, docker compose down -v, restore.sh e conferência final. Ela registra as contagens antes/depois (6 usuários, 24 animes, 42 itens de lista, 4 resenhas e 4 imagens) e a verificação dos quatro arquivos de mídia. As capturas do catálogo e da capa são ilustrativas; a comprovação da sequência está no terminal.
 
 **Precisão importante:** o cenário B foi restaurado com o backup local de 18:11. O upload ao Drive foi validado separadamente às 19:09. Não afirmar que o cenário B foi restaurado do Drive.
 
