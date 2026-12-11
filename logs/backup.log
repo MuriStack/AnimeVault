@@ -1,0 +1,22 @@
+[2026-12-09 18:10:01] ==== Backup de animelist iniciado ====
+[2026-12-09 18:10:02] 1/5 Banco: exportando com pg_dump...
+[2026-12-09 18:10:02]     banco.sql: 48K
+[2026-12-09 18:10:02] 2/5 Imagens: compactando o volume animelist_media...
+[2026-12-09 18:10:03]     media.tar.gz: 16K
+[2026-12-09 18:10:03] 3/5 Projeto: código, compose, Dockerfile e .env...
+[2026-12-09 18:10:03]     projeto.tar.gz: 5,7M
+[2026-12-09 18:10:03] 4/5 Empacotando e aplicando retenção (manter os 7 mais recentes)...
+[2026-12-09 18:10:03]     criado: backups/backup_animelist_2026-12-09_1810.tar.gz (5,8M)
+[2026-12-09 18:10:03] 5/5 Google Drive...
+[2026-12-09 18:10:03] AVISO: envio ao Google Drive ainda não configurado
+[2026-12-09 18:10:03] ==== Backup concluído ====
+
+[2026-12-09 18:12:01] ==== Backup de animelist iniciado ====
+[2026-12-09 18:12:02]     criado: backups/backup_animelist_2026-12-09_1812.tar.gz (5,8M)
+[2026-12-09 18:12:02] AVISO: envio ao Google Drive ainda não configurado
+[2026-12-09 18:12:02] ==== Backup concluído ====
+
+[2026-12-09 18:14:01] ==== Backup de animelist iniciado ====
+[2026-12-09 18:14:03]     criado: backups/backup_animelist_2026-12-09_1814.tar.gz (5,8M)
+[2026-12-09 18:14:03] AVISO: envio ao Google Drive ainda não configurado
+[2026-12-09 18:14:03] ==== Backup concluído ====
