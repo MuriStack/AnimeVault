@@ -1,81 +1,120 @@
-# 🎌 AnimeList
+# AnimeList
 
-**Organize seus animes, registre suas avaliações e compartilhe suas opiniões.**
+Aplicação web para organizar animes, acompanhar listas pessoais, avaliar títulos e compartilhar resenhas.
 
-O AnimeList é um projeto acadêmico desenvolvido para a disciplina de Administração de Servidores, do curso Técnico Integrado em Informática do IFCE – Campus Maranguape.
+## Funcionalidades
 
-A aplicação consiste em um sistema web para organização de animes, permitindo o gerenciamento de listas pessoais, avaliações, resenhas e visualização de um ranking da turma.
+- Catálogo de animes com busca e filtros por gênero.
+- Página de detalhes com sinopse, informações e avaliações.
+- Lista pessoal com status de acompanhamento e progresso de episódios.
+- Avaliações e resenhas associadas à conta do usuário.
+- Rankings de animes mais bem avaliados e populares.
+- Cadastro de animes e capas por usuários autenticados.
 
-## ✨ Sobre o projeto
+## Tecnologias
 
-O projeto utiliza Django e PostgreSQL. O trabalho envolve a implantação da infraestrutura com Docker, a configuração de backups automatizados e a demonstração da recuperação do sistema após uma situação de perda de dados.
+- Python 3
+- Django 5.2
+- PostgreSQL 16
+- Docker e Docker Compose
+- Gunicorn
+- WhiteNoise
+- Pillow
 
-## 🛠️ Tecnologias
+## Executar com Docker
 
-- **Python e Django:** aplicação web.
-- **PostgreSQL:** banco de dados.
-- **Docker e Docker Compose:** containers e infraestrutura.
-- **Gunicorn:** servidor da aplicação.
-- **Cron:** agendamento dos backups.
-- **rclone:** integração com o Google Drive.
+### Pré-requisitos
 
-## 📦 Arquivos principais para avaliação
+- Docker Engine
+- Docker Compose v2
 
-Esta é a parte mais importante para a conferência da entrega. O professor pode começar pelos documentos abaixo, sem precisar analisar inicialmente todo o código-fonte da aplicação.
+### Configuração
 
-| Arquivo ou pasta | O que verificar |
-|---|---|
-| [docs/modelo-entrega.md](docs/modelo-entrega.md) | **Documento principal da entrega:** descrição da implementação, comprovações dos requisitos e respostas às perguntas técnicas do trabalho. |
-| [docs/checklist-final.md](docs/checklist-final.md) | Checklist de conclusão dos requisitos R1–R10. |
-| [docs/restauracao.md](docs/restauracao.md) | Relato do teste de restauração, incluindo o cenário executado e os dados conferidos. |
-| [evidencias/](evidencias/) | Capturas de tela e registros usados para comprovar a execução dos requisitos. |
-| [logs/backup.log](logs/backup.log) | Registros disponíveis das execuções do script de backup. |
-| [scripts/backup.sh](scripts/backup.sh) | Script responsável pela criação dos backups. |
-| [scripts/restore.sh](scripts/restore.sh) | Script utilizado para restaurar o sistema. |
-| [scripts/crontab.exemplo](scripts/crontab.exemplo) | Exemplo da configuração de agendamento automático. |
-| [docker-compose.yml](docker-compose.yml) | Configuração dos serviços, da rede e dos volumes Docker. |
+Clone o repositório e entre na pasta do projeto:
 
-### Ordem recomendada de consulta
+```bash
+git clone https://github.com/MuriStack/AnimeVault.git
+cd AnimeVault
+```
 
-1. Leia o [modelo de entrega](docs/modelo-entrega.md), que reúne as informações necessárias para avaliar o trabalho.
-2. Consulte o [checklist final](docs/checklist-final.md) para localizar os requisitos R1–R10.
-3. Abra a pasta [evidencias/](evidencias/) para conferir as comprovações de cada etapa.
-4. Confira o [relatório de restauração](docs/restauracao.md) e o [log de backup](logs/backup.log).
-5. Se desejar verificar a implementação, consulte os scripts e o arquivo `docker-compose.yml` indicados acima.
+Crie o arquivo de ambiente a partir do modelo:
 
-## 🗂️ Código-fonte da aplicação
+```bash
+cp .env.example .env
+```
 
-As pastas `animes/`, `contas/`, `config/`, `templates/` e `static/` contêm o código e os recursos da aplicação web. Elas fazem parte do projeto, mas não são o ponto de partida para a conferência dos requisitos de infraestrutura.
+Edite o arquivo `.env` e defina, no mínimo, uma chave `SECRET_KEY` própria e uma senha segura para `POSTGRES_PASSWORD`. Não compartilhe nem versione esse arquivo.
 
-Outros arquivos de configuração relevantes:
+### Inicialização
 
-- [Dockerfile](Dockerfile) — configuração da imagem da aplicação.
-- [entrypoint.sh](entrypoint.sh) — inicialização do container web.
-- [.env.example](.env.example) — exemplo das variáveis de ambiente, sem credenciais reais.
-- [.dockerignore](.dockerignore) e [.gitignore](.gitignore) — regras de exclusão de arquivos.
+```bash
+docker compose up -d --build
+```
 
-## 📬 Situação da entrega
+A aplicação ficará disponível em:
 
-**Entrega recebida pelo professor:** o projeto e o documento de entrega foram encaminhados pelo WhatsApp em 10/12/2026, com recebimento confirmado.
+```
+http://localhost:8001
+```
 
-## 👥 Equipe e divisão de responsabilidades
+O container web executa as migrações e carrega os dados iniciais quando o banco está vazio. Para criar um usuário administrador, defina também `DJANGO_SUPERUSER_USERNAME` e `DJANGO_SUPERUSER_PASSWORD` no arquivo `.env` antes de iniciar os containers.
 
-A divisão abaixo apresenta a responsabilidade principal atribuída a cada integrante na implementação dos requisitos técnicos. Ela não significa que os integrantes tenham atuado exclusivamente nessas partes ou deixado de colaborar nas demais.
+### Comandos úteis
 
-| Integrante | Responsabilidade principal |
-|---|---|
-| Murilo | R1–R6 — infraestrutura Docker, serviços, rede, portas, volumes, proteção das credenciais e política de reinicialização. |
-| Miguel | R7 — implementação do backup completo e política de retenção. |
-| Caio | R8–R9 — agendamento automático com Cron e integração/envio dos backups ao Google Drive com rclone. |
-| Wilson | R10 — restauração completa do sistema e validação da recuperação dos dados e arquivos de mídia. |
+```bash
+docker compose ps
+docker compose logs -f web
+docker compose down
+```
 
-## 🎓 Instituição
+Os dados do PostgreSQL e os arquivos enviados são armazenados em volumes Docker nomeados. O comando `docker compose down` preserva esses volumes. **Evite `docker compose down -v`**, pois ele também remove os volumes e apaga os dados persistidos.
 
-**Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE)**  
-Campus Maranguape  
-**Disciplina:** Administração de Servidores  
-**Professor:** Alisson
+## Backup e restauração
 
----
+O projeto inclui scripts para backup do banco, dos arquivos de mídia e dos arquivos necessários à aplicação:
 
-*AnimeList — Organização, segurança e recuperação de dados em uma aplicação web.*
+- `scripts/backup.sh`: gera um pacote de backup e aplica retenção local.
+- `scripts/restore.sh`: restaura o banco e os arquivos de mídia a partir de um pacote.
+- `scripts/crontab.exemplo`: exemplo de agendamento diário do backup.
+
+Para gerar um backup:
+
+```bash
+./scripts/backup.sh
+```
+
+Para restaurar um pacote existente:
+
+```bash
+./scripts/restore.sh backups/nome-do-backup.tar.gz
+```
+
+A restauração substitui dados existentes e exige confirmação. Leia [docs/restauracao.md](docs/restauracao.md) antes de executá-la. Os pacotes de backup podem conter configurações sensíveis: mantenha-os fora do Git e em armazenamento com acesso restrito.
+
+O envio para armazenamento remoto pode ser configurado com `rclone` e a variável `RCLONE_DESTINO` no arquivo local `.env`.
+
+## Estrutura do projeto
+
+```
+.
+├── animes/              # Catálogo, listas, avaliações e resenhas
+├── contas/              # Funcionalidades de conta
+├── config/              # Configurações do Django
+├── docs/                # Documentação técnica
+├── scripts/             # Backup, restauração e agendamento
+├── static/              # Arquivos estáticos
+├── templates/           # Templates HTML
+├── Dockerfile
+├── docker-compose.yml
+├── entrypoint.sh
+├── manage.py
+└── requirements.txt
+```
+
+## Configuração local
+
+As variáveis de ambiente necessárias estão documentadas em [.env.example](.env.example). O arquivo `.env` real, credenciais, tokens, arquivos de backup e dados de usuários não devem ser adicionados ao repositório.
+
+## Licença
+
+Consulte o arquivo [LICENSE](LICENSE).
