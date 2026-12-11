@@ -54,6 +54,10 @@ Outros arquivos de configuração relevantes:
 - [.env.example](.env.example) — exemplo das variáveis de ambiente, sem credenciais reais.
 - [.dockerignore](.dockerignore) e [.gitignore](.gitignore) — regras de exclusão de arquivos.
 
+## 📬 Situação da entrega
+
+**Entrega recebida pelo professor:** o projeto e o documento de entrega foram encaminhados pelo WhatsApp em 10/12/2026, com recebimento confirmado.
+
 ## 👥 Equipe e divisão de responsabilidades
 
 A divisão abaixo apresenta a responsabilidade principal atribuída a cada integrante na implementação dos requisitos técnicos. Ela não significa que os integrantes tenham atuado exclusivamente nessas partes ou deixado de colaborar nas demais.
