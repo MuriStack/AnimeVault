@@ -40,7 +40,7 @@ O backup envia o pacote ao destino rclone configurado no .env como RCLONE_DESTIN
 
 Teste confirmado em 09/12/2026 às 19:09: arquivo backup_animelist_2026-12-09_1909.tar.gz, tamanho listado de 9.615.233 bytes. O script informou transferência de 100%, e rclone ls confirmou o arquivo no destino. Captura: [R9-1-backup-no-google-drive.png](../evidencias/google-drive/R9-1-backup-no-google-drive.png).
 
-**Link da pasta de backups no Google Drive (acesso de leitor por link):** https://drive.google.com/drive/folders/1-qwvSzSnmuYdyoVyKIJnmO178T1ML2zC?usp=drive_link. A equipe confirmou que o link está configurado para visualização como leitor. A evidência do envio e da listagem do arquivo no Drive está em [R9-1](../evidencias/google-drive/R9-1-backup-no-google-drive.png). Não publicar credenciais OAuth, tokens ou rclone.conf.
+**Acesso à pasta de backups no Google Drive:** o link deve ser enviado diretamente ao professor, com compartilhamento restrito à conta dele. Não inserir o link em um repositório público, pois os pacotes incluem o arquivo `.env`, que pode conter credenciais. A evidência do envio e da listagem do arquivo no Drive está em [R9-1](../evidencias/google-drive/R9-1-backup-no-google-drive.png). Não publicar credenciais OAuth, tokens ou rclone.conf.
 
 ## 5. Restauração completa (R10)
 
