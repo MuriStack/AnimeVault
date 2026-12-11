@@ -1,4 +1,2 @@
 .env
 /backups/
-/logs/*
-!/logs/.gitkeep
