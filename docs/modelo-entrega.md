@@ -59,7 +59,71 @@ Relatório: [restauracao.md](restauracao.md). Evidências: [terminal](../evidenc
 
 **Nota de precisão:** o cenário B usou o backup local de 18:11. O envio ao Drive foi validado separadamente às 19:09. Não afirmar que o cenário B foi restaurado a partir do Drive.
 
-## 6. Respostas técnicas
+## 6. Saídas dos terminais
+
+As saídas abaixo foram transcritas das capturas de tela e dos registros já versionados no repositório. Os trechos foram organizados para facilitar a leitura, sem substituir as evidências originais.
+
+### 6.1 Estado dos containers — R1
+
+Transcrição da captura [R1-ambiente-funcionando.png](../evidencias/ambiente/prints/R1-ambiente-funcionando.png), registrada em 07/12/2026:
+
+```text
+$ docker compose ps
+NAME              IMAGE                SERVICE   STATUS                    PORTS
+animelist-db-1    postgres:16-alpine   db        Up (healthy)               5432/tcp
+animelist-web-1   animelist-web:1.0    web       Up                         0.0.0.0:8001->8000/tcp
+                                                                         [::]:8001->8000/tcp
+```
+
+### 6.2 Agendamento — R8
+
+Transcrição da captura [R8-2-agendamento-noturno.png](../evidencias/cron/R8-2-agendamento-noturno.png):
+
+```cron
+$ crontab -l
+0 2 * * * /home/belizario/Documentos/Estudos/AnimeVault/scripts/backup.sh >> /home/belizario/Documentos/Estudos/AnimeVault/logs/backup.log 2>&1
+```
+
+### 6.3 Registro das execuções automáticas — R8
+
+Trecho transcrito da captura [R8-1-execucao-automatica.png](../evidencias/cron/R8-1-execucao-automatica.png). O teste temporário ocorreu antes da configuração do envio ao Drive; por isso, o log registra o aviso correspondente:
+
+```text
+[2026-12-09 18:10:01] ==== Backup de animelist iniciado ====
+[2026-12-09 18:10:02] 1/5 Banco: exportando com pg_dump...
+[2026-12-09 18:10:02]     banco.sql: 48K
+[2026-12-09 18:10:02] 2/5 Imagens: compactando o volume animelist_media...
+[2026-12-09 18:10:03]     media.tar.gz: 16K
+[2026-12-09 18:10:03] 3/5 Projeto: código, compose, Dockerfile e .env...
+[2026-12-09 18:10:03]     projeto.tar.gz: 5,7M
+[2026-12-09 18:10:03] 4/5 Empacotando e aplicando retenção (manter os 7 mais recentes)...
+[2026-12-09 18:10:03]     criado: backups/backup_animelist_2026-12-09_1810.tar.gz (5,8M)
+[2026-12-09 18:10:03] 5/5 Google Drive...
+[2026-12-09 18:10:03] AVISO: envio ao Google Drive ainda não configurado
+[2026-12-09 18:10:03] ==== Backup concluído ====
+
+[2026-12-09 18:12:01] ==== Backup de animelist iniciado ====
+[2026-12-09 18:12:02]     criado: backups/backup_animelist_2026-12-09_1812.tar.gz (5,8M)
+[2026-12-09 18:12:02] AVISO: envio ao Google Drive ainda não configurado
+[2026-12-09 18:12:02] ==== Backup concluído ====
+
+[2026-12-09 18:14:01] ==== Backup de animelist iniciado ====
+[2026-12-09 18:14:03]     criado: backups/backup_animelist_2026-12-09_1814.tar.gz (5,8M)
+[2026-12-09 18:14:03] AVISO: envio ao Google Drive ainda não configurado
+[2026-12-09 18:14:03] ==== Backup concluído ====
+```
+
+### 6.4 Arquivo no Google Drive — R9
+
+O teste de envio posterior foi confirmado pela captura [R9-1-backup-no-google-drive.png](../evidencias/google-drive/R9-1-backup-no-google-drive.png). A listagem executada com `rclone ls gdrive:backups-animelist` apresentou:
+
+```text
+9615233 backup_animelist_2026-12-09_1909.tar.gz
+```
+
+O arquivo aparece na pasta `backups-animelist` do Google Drive com tamanho aproximado de 9,2 MB.
+
+## 7. Respostas técnicas
 
 **O que foi completado em relação aos TODOs?** Foram configuradas as políticas de reinício, o destino rclone e a função de envio no backup, além do cron diário. Backup, envio ao Drive e restauração após remoção dos volumes foram testados.
 
@@ -69,7 +133,7 @@ Relatório: [restauracao.md](restauracao.md). Evidências: [terminal](../evidenc
 
 **Regra 3-2-1:** o projeto mantém os dados em execução, um backup local e uma cópia externa no Drive. Isso demonstra a lógica de cópias em locais distintos; a disponibilidade real depende de manter as cópias e credenciais protegidas.
 
-## 7. Pendências para a entrega
+## 8. Pendências para a entrega
 
 - [ ] Compartilhar a pasta `backups-animelist` com o professor como leitor.
 - [ ] Substituir a indicação de pendência pelo link de compartilhamento acima.
