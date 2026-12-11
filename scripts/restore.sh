@@ -107,4 +107,4 @@ log "    $(docker compose run --rm --no-deps -T --entrypoint sh web -c 'find /ap
 
 log "5/5 Subindo a aplicação..."
 docker compose up -d web
-log "==== Restore concluído. Acesse http://localhost:${WEB_PORT:-8000} ===="
+log "==== Restore concluído. Acesse http://localhost:${WEB_PORT:-8001} ===="
