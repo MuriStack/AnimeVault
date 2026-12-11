@@ -42,15 +42,13 @@ Se o arquivo não estiver localmente, o script tenta baixá-lo do Google Drive u
 | Capas cadastradas no banco | 4 | 4 |
 | Arquivos no volume de mídia | 4 | 4 |
 
-O terminal registra que a aplicação voltou, que os dados iniciais não foram recarregados porque o banco já continha dados e que os quatro arquivos de imagem estavam presentes.
+A sessão de terminal registra a conferência inicial, a remoção dos volumes, a execução do restore e a conferência final. Depois da restauração, as contagens permaneceram iguais e os quatro caminhos de imagem foram verificados como existentes.
 
 ## Evidências
 
-- [Sessão completa do terminal](../evidencias/restore/cenario-b-terminal.txt)
-- [Catálogo antes do desastre](../evidencias/restore/prints/R10-1-antes-catalogo.png)
-- [Anime com capa antes do desastre](../evidencias/restore/prints/R10-2-antes-anime-com-capa.png)
-- [Catálogo depois do restore](../evidencias/restore/prints/R10-3-depois-catalogo.png)
-- [Mesmo anime com capa depois do restore](../evidencias/restore/prints/R10-4-depois-anime-com-capa.png)
+A evidência principal é a [sessão completa do terminal](../evidencias/restore/cenario-b-terminal.txt), que registra as etapas antes, durante e depois do desastre, incluindo `docker compose down -v`, `restore.sh`, as contagens e a verificação dos arquivos de mídia.
+
+As capturas [R10-1 — catálogo](../evidencias/restore/prints/R10-1-antes-catalogo.png) e [R10-2 — anime com capa](../evidencias/restore/prints/R10-2-antes-anime-com-capa.png) são imagens ilustrativas do sistema em uso. A comprovação da sequência de restauração está no registro de terminal, não em uma comparação entre pares de capturas.
 
 ## Cuidados e limitações
 
@@ -66,4 +64,4 @@ O terminal registra que a aplicação voltou, que os dados iniciais não foram r
 
 **Qual a diferença entre docker compose down e docker compose down -v?** O primeiro remove containers e rede, preservando volumes. A opção -v também remove os volumes e apaga os dados persistidos.
 
-**Como confirmar que os dados voltaram?** Comparando as contagens antes e depois e verificando que o mesmo anime de teste e sua capa continuam disponíveis.
+**Como confirmar que os dados voltaram?** Comparando as contagens antes e depois e verificando que os mesmos quatro arquivos de imagem estão presentes. A sessão do terminal registra essa conferência.
