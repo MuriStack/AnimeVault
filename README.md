@@ -43,6 +43,10 @@ Esta é a parte mais importante para a conferência da entrega. O professor pode
 4. Confira o [relatório de restauração](docs/restauracao.md) e o [log de backup](logs/backup.log).
 5. Se desejar verificar a implementação, consulte os scripts e o arquivo `docker-compose.yml` indicados acima.
 
+### Backup externo
+
+A pasta de backups no Google Drive está disponível para consulta em [backups-animelist](https://drive.google.com/drive/folders/1-qwvSzSnmuYdyoVyKIJnmO178T1ML2zC?usp=drive_link). O acesso foi configurado como leitor para quem possui o link.
+
 ## 🗂️ Código-fonte da aplicação
 
 As pastas `animes/`, `contas/`, `config/`, `templates/` e `static/` contêm o código e os recursos da aplicação web. Elas fazem parte do projeto, mas não são o ponto de partida para a conferência dos requisitos de infraestrutura.
