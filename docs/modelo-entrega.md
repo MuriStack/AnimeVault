@@ -16,6 +16,17 @@
 
 **Projeto:** AnimeList.
 
+### Divisão de responsabilidades
+
+A tabela apresenta a responsabilidade principal atribuída a cada integrante nos requisitos técnicos. A divisão não exclui a colaboração entre os integrantes durante o desenvolvimento.
+
+| Integrante | Requisitos | Atividade principal |
+|---|---|---|
+| Murilo Maciel Belizario | R1–R6 | Configuração da infraestrutura Docker: serviços, rede, publicação de portas, volumes, proteção das credenciais e política de reinicialização. |
+| Miguel Avila Freitas | R7 | Implementação do backup completo do banco, dos arquivos de mídia e do projeto, incluindo a retenção. |
+| Caio Salgado Marques | R8–R9 | Agendamento automático dos backups com Cron e integração com o Google Drive por meio do rclone. |
+| Francisco Wilson Barbosa Souza | R10 | Restauração completa do sistema e validação da recuperação dos dados e arquivos de mídia. |
+
 ## 1. Ambiente e arquitetura (R1–R6)
 
 A aplicação utiliza dois serviços Docker Compose: web (Django + Gunicorn, porta interna 8000 e host 8001) e db (PostgreSQL 16, porta interna 5432 sem publicação no host). Ambos estão na rede bridge animelist-net e usam restart unless-stopped. Os volumes nomeados são animelist_pgdata e animelist_media. As credenciais ficam no .env, ignorado pelo Git e pelo Docker build.
