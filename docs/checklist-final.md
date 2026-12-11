@@ -17,7 +17,7 @@
 
 - [x] Equipe e matrículas registradas em docs/modelo-entrega.md.
 - [x] Saídas de terminal, crontab e listagem do Drive registradas no modelo.
-- [x] Pasta `logs/` preservada no Git por `logs/.gitkeep`; `logs/backup.log` permanece local e ignorado.
+- [x] Pasta `logs/` e `logs/backup.log` versionados; o arquivo registra as execuções automáticas comprovadas disponíveis.
 - [x] Ambiente: evidencias/ambiente/prints/
 - [x] Backup: evidencias/backup/prints/
 - [x] Cron: evidencias/cron/
