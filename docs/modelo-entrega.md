@@ -32,7 +32,7 @@ A crontab instalada executa diariamente às 02:00:
 
     0 2 * * * mkdir -p /home/belizario/Documentos/Estudos/AnimeVault/logs && /home/belizario/Documentos/Estudos/AnimeVault/scripts/backup.sh >> /home/belizario/Documentos/Estudos/AnimeVault/logs/backup.log 2>&1
 
-O teste temporário de dois em dois minutos ocorreu em 09/12/2026, com execuções registradas às 18:10, 18:12 e 18:14. Depois, a crontab foi alterada para 02:00. As capturas mostram a execução automática, o agendamento definitivo e o backup gerado: [evidências R8](../evidencias/cron/). A pasta `logs/` é mantida no repositório por meio de `logs/.gitkeep`, mas o arquivo `logs/backup.log` permanece ignorado pelo Git por ser um registro local de execução. A linha do cron cria a pasta antes de iniciar o redirecionamento, evitando falha caso ela tenha sido removida. O computador precisa estar ligado e sem suspensão no horário agendado.
+O teste temporário de dois em dois minutos ocorreu em 09/12/2026, com execuções registradas às 18:10, 18:12 e 18:14. Depois, a crontab foi alterada para 02:00. As capturas mostram a execução automática, o agendamento definitivo e o backup gerado: [evidências R8](../evidencias/cron/). A pasta `logs/` e o arquivo `logs/backup.log` são versionados. O log contém a transcrição dos registros disponíveis das execuções automáticas de 09/12/2026 às 18:10, 18:12 e 18:14; ele não foi preenchido com eventos inventados. As próximas execuções do cron acrescentarão novos registros ao mesmo arquivo. A linha do cron cria a pasta antes de iniciar o redirecionamento, evitando falha caso ela tenha sido removida. O computador precisa estar ligado e sem suspensão no horário agendado.
 
 ## 4. Google Drive (R9)
 
@@ -61,7 +61,7 @@ Relatório: [restauracao.md](restauracao.md). Evidência principal: [sessão com
 
 ## 6. Saídas dos terminais
 
-As saídas abaixo foram transcritas das capturas de tela e dos registros de execução disponíveis à equipe. O arquivo bruto `logs/backup.log` é local e não é versionado. Os trechos foram organizados para facilitar a leitura, sem substituir as evidências originais.
+As saídas abaixo foram transcritas das capturas de tela e dos registros de execução disponíveis à equipe. O arquivo `logs/backup.log`, agora versionado, reúne os registros disponíveis do teste automático. Como parte da saída das execuções de 18:12 e 18:14 não está preservada na captura, esses trechos são parciais; as evidências originais continuam sendo as capturas da pasta `evidencias/cron/`.
 
 ### 6.1 Estado dos containers — R1
 
