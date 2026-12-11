@@ -30,9 +30,9 @@ O scripts/backup.sh cria um pacote datado contendo banco.sql (pg_dump), media.ta
 
 A crontab instalada executa diariamente às 02:00:
 
-    0 2 * * * /home/belizario/Documentos/Estudos/AnimeVault/scripts/backup.sh >> /home/belizario/Documentos/Estudos/AnimeVault/logs/backup.log 2>&1
+    0 2 * * * mkdir -p /home/belizario/Documentos/Estudos/AnimeVault/logs && /home/belizario/Documentos/Estudos/AnimeVault/scripts/backup.sh >> /home/belizario/Documentos/Estudos/AnimeVault/logs/backup.log 2>&1
 
-O teste temporário de dois em dois minutos ocorreu em 09/12/2026, com execuções registradas às 18:10, 18:12 e 18:14. Depois, a crontab foi alterada para 02:00. As capturas mostram a execução automática, o agendamento definitivo e o backup gerado: [evidências R8](../evidencias/cron/). O log é local e não é versionado. O computador precisa estar ligado e sem suspensão no horário agendado.
+O teste temporário de dois em dois minutos ocorreu em 09/12/2026, com execuções registradas às 18:10, 18:12 e 18:14. Depois, a crontab foi alterada para 02:00. As capturas mostram a execução automática, o agendamento definitivo e o backup gerado: [evidências R8](../evidencias/cron/). A pasta `logs/` é mantida no repositório por meio de `logs/.gitkeep`, mas o arquivo `logs/backup.log` permanece ignorado pelo Git por ser um registro local de execução. A linha do cron cria a pasta antes de iniciar o redirecionamento, evitando falha caso ela tenha sido removida. O computador precisa estar ligado e sem suspensão no horário agendado.
 
 ## 4. Google Drive (R9)
 
@@ -81,7 +81,7 @@ Transcrição da captura [R8-2-agendamento-noturno.png](../evidencias/cron/R8-2-
 
 ```cron
 $ crontab -l
-0 2 * * * /home/belizario/Documentos/Estudos/AnimeVault/scripts/backup.sh >> /home/belizario/Documentos/Estudos/AnimeVault/logs/backup.log 2>&1
+0 2 * * * mkdir -p /home/belizario/Documentos/Estudos/AnimeVault/logs && /home/belizario/Documentos/Estudos/AnimeVault/scripts/backup.sh >> /home/belizario/Documentos/Estudos/AnimeVault/logs/backup.log 2>&1
 ```
 
 ### 6.3 Registro das execuções automáticas — R8
