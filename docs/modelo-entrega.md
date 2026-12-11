@@ -40,11 +40,11 @@ O backup envia o pacote ao destino rclone configurado no .env como RCLONE_DESTIN
 
 Teste confirmado em 09/12/2026 às 19:09: arquivo backup_animelist_2026-12-09_1909.tar.gz, tamanho listado de 9.615.233 bytes. O script informou transferência de 100%, e rclone ls confirmou o arquivo no destino. Captura: [R9-1-backup-no-google-drive.png](../evidencias/google-drive/R9-1-backup-no-google-drive.png).
 
-**Link da pasta de backups no Google Drive:** https://drive.google.com/drive/folders/1-qwvSzSnmuYdyoVyKIJnmO178T1ML2zC?usp=drive_link. A equipe deve confirmar que o professor possui permissão de leitor para acessar a pasta. A evidência do envio e da listagem do arquivo no Drive está em [R9-1](../evidencias/google-drive/R9-1-backup-no-google-drive.png). Não publicar credenciais OAuth, tokens ou rclone.conf.
+**Link da pasta de backups no Google Drive (acesso de leitor por link):** https://drive.google.com/drive/folders/1-qwvSzSnmuYdyoVyKIJnmO178T1ML2zC?usp=drive_link. A equipe confirmou que o link está configurado para visualização como leitor. A evidência do envio e da listagem do arquivo no Drive está em [R9-1](../evidencias/google-drive/R9-1-backup-no-google-drive.png). Não publicar credenciais OAuth, tokens ou rclone.conf.
 
 ## 5. Restauração completa (R10)
 
-Em 09/12/2026 foi realizado o cenário B: `docker compose down -v` removeu containers, rede e volumes; em seguida, `restore.sh` recuperou o banco e as imagens. As capturas de tela mostram o catálogo e uma capa antes e depois da restauração; o registro completo do terminal está no arquivo de evidência.
+Em 09/12/2026 foi realizado o cenário B: `docker compose down -v` removeu containers, rede e volumes; em seguida, `restore.sh` recuperou o banco e as imagens. A evidência principal é a sessão completa do terminal, que registra o estado inicial, a remoção dos volumes, a restauração e a conferência final. As capturas do catálogo e da capa são ilustrativas, não uma comparação independente de antes e depois.
 
 | Dado | Antes | Depois |
 |---|---:|---:|
@@ -55,7 +55,7 @@ Em 09/12/2026 foi realizado o cenário B: `docker compose down -v` removeu conta
 | Capas no banco | 4 | 4 |
 | Arquivos de mídia | 4 | 4 |
 
-Relatório: [restauracao.md](restauracao.md). Evidências: [terminal](../evidencias/restore/cenario-b-terminal.txt) e [prints antes/depois](../evidencias/restore/prints/).
+Relatório: [restauracao.md](restauracao.md). Evidência principal: [sessão completa do terminal](../evidencias/restore/cenario-b-terminal.txt). Capturas ilustrativas: [catálogo](../evidencias/restore/prints/R10-1-antes-catalogo.png) e [anime com capa](../evidencias/restore/prints/R10-2-antes-anime-com-capa.png).
 
 **Nota de precisão:** o cenário B usou o backup local de 18:11. O envio ao Drive foi validado separadamente às 19:09. Não afirmar que o cenário B foi restaurado a partir do Drive.
 
@@ -135,5 +135,5 @@ O arquivo aparece na pasta `backups-animelist` do Google Drive com tamanho aprox
 
 ## 8. Pendências para a entrega
 
-- [ ] Confirmar que o professor consegue acessar a pasta `backups-animelist` com permissão de leitor.
+- [x] Compartilhar a pasta `backups-animelist` com acesso de leitor por link.
 - [ ] Enviar este documento pelo canal indicado pelo professor.
