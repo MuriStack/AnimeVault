@@ -20,7 +20,7 @@
 
 A aplicação utiliza dois serviços Docker Compose: web (Django + Gunicorn, porta interna 8000 e host 8001) e db (PostgreSQL 16, porta interna 5432 sem publicação no host). Ambos estão na rede bridge animelist-net e usam restart unless-stopped. Os volumes nomeados são animelist_pgdata e animelist_media. As credenciais ficam no .env, ignorado pelo Git e pelo Docker build.
 
-Aplicação: http://localhost:8001. Evidências: [ambiente R1–R6](../evidencias/ambiente/prints/).
+Aplicação: http://localhost:8001. As capturas registram o estado dos containers e as verificações de rede, banco sem porta publicada, volumes nomeados, proteção das credenciais e política de reinicialização: [evidências R1–R6](../evidencias/ambiente/prints/).
 
 ## 2. Backup completo (R7)
 
@@ -32,7 +32,7 @@ A crontab instalada executa diariamente às 02:00:
 
     0 2 * * * /home/belizario/Documentos/Estudos/AnimeVault/scripts/backup.sh >> /home/belizario/Documentos/Estudos/AnimeVault/logs/backup.log 2>&1
 
-O teste temporário de dois em dois minutos ocorreu em 09/12/2026, com execuções registradas às 18:10, 18:12 e 18:14. Depois, a crontab foi alterada para 02:00. Evidências: [cron R8](../evidencias/cron/). O log é local e não é versionado. O computador precisa estar ligado e sem suspensão no horário agendado.
+O teste temporário de dois em dois minutos ocorreu em 09/12/2026, com execuções registradas às 18:10, 18:12 e 18:14. Depois, a crontab foi alterada para 02:00. As capturas mostram a execução automática, o agendamento definitivo e o backup gerado: [evidências R8](../evidencias/cron/). O log é local e não é versionado. O computador precisa estar ligado e sem suspensão no horário agendado.
 
 ## 4. Google Drive (R9)
 
@@ -40,11 +40,11 @@ O backup envia o pacote ao destino rclone configurado no .env como RCLONE_DESTIN
 
 Teste confirmado em 09/12/2026 às 19:09: arquivo backup_animelist_2026-12-09_1909.tar.gz, tamanho listado de 9.615.233 bytes. O script informou transferência de 100%, e rclone ls confirmou o arquivo no destino. Captura: [R9-1-backup-no-google-drive.png](../evidencias/google-drive/R9-1-backup-no-google-drive.png).
 
-**Link da pasta compartilhada com o professor:** preencher depois de compartilhar a pasta como leitor. Não publicar credenciais OAuth, tokens ou rclone.conf.
+**Link da pasta compartilhada com o professor:** pendente de compartilhamento. A evidência do envio e da listagem do arquivo no Drive está em [R9-1](../evidencias/google-drive/R9-1-backup-no-google-drive.png). Não publicar credenciais OAuth, tokens ou rclone.conf.
 
 ## 5. Restauração completa (R10)
 
-Em 09/12/2026 foi realizado o cenário B: docker compose down -v removeu containers, rede e volumes; em seguida, restore.sh recuperou o banco e as imagens.
+Em 09/12/2026 foi realizado o cenário B: `docker compose down -v` removeu containers, rede e volumes; em seguida, `restore.sh` recuperou o banco e as imagens. As capturas de tela mostram o catálogo e uma capa antes e depois da restauração; o registro completo do terminal está no arquivo de evidência.
 
 | Dado | Antes | Depois |
 |---|---:|---:|
@@ -69,8 +69,8 @@ Relatório: [restauracao.md](restauracao.md). Evidências: [terminal](../evidenc
 
 **Regra 3-2-1:** o projeto mantém os dados em execução, um backup local e uma cópia externa no Drive. Isso demonstra a lógica de cópias em locais distintos; a disponibilidade real depende de manter as cópias e credenciais protegidas.
 
-## 7. Pendências administrativas
+## 7. Pendências para a entrega
 
-- [ ] Compartilhar a pasta backups-animelist com o professor como leitor.
-- [ ] Colar o link de compartilhamento acima.
+- [ ] Compartilhar a pasta `backups-animelist` com o professor como leitor.
+- [ ] Substituir a indicação de pendência pelo link de compartilhamento acima.
 - [ ] Enviar este documento pelo canal indicado pelo professor.
