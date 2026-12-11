@@ -61,7 +61,7 @@ Relatório: [restauracao.md](restauracao.md). Evidência principal: [sessão com
 
 ## 6. Saídas dos terminais
 
-As saídas abaixo foram transcritas das capturas de tela e dos registros já versionados no repositório. Os trechos foram organizados para facilitar a leitura, sem substituir as evidências originais.
+As saídas abaixo foram transcritas das capturas de tela e dos registros de execução disponíveis à equipe. O arquivo bruto `logs/backup.log` é local e não é versionado. Os trechos foram organizados para facilitar a leitura, sem substituir as evidências originais.
 
 ### 6.1 Estado dos containers — R1
 
