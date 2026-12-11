@@ -17,6 +17,7 @@
 
 - [x] Equipe e matrículas registradas em docs/modelo-entrega.md.
 - [x] Saídas de terminal, crontab e listagem do Drive registradas no modelo.
+- [x] Pasta `logs/` preservada no Git por `logs/.gitkeep`; `logs/backup.log` permanece local e ignorado.
 - [x] Ambiente: evidencias/ambiente/prints/
 - [x] Backup: evidencias/backup/prints/
 - [x] Cron: evidencias/cron/
@@ -30,7 +31,7 @@
 ## Observações
 
 - O cron só executa se o computador estiver ligado e sem suspensão. A execução das 02:00 não foi observada porque o computador estava desligado; o teste temporário a cada dois minutos comprovou a execução pelo cron, conforme o guia do professor. Uma execução real de madrugada vale bônus na rubrica.
-- A crontab definitiva está configurada para 02:00.
+- A crontab definitiva está configurada para 02:00. O exemplo versionado cria `logs/` antes de abrir o redirecionamento do log.
 - O cenário B foi restaurado com o backup local criado às 18:11. O upload ao Drive foi testado separadamente às 19:09; não afirmar que o cenário B foi restaurado do Drive.
 - A sessão de terminal gravada é a evidência principal do antes, desastre e depois. Os arquivos de imagem R10-1/R10-3 e R10-2/R10-4 eram duplicatas exatas; por isso, não devem ser apresentados como pares independentes de antes/depois.
 - O cenário C (restauração em computador novo usando somente o Drive) não foi executado; é bônus, não requisito obrigatório.
