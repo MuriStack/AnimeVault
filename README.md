@@ -54,14 +54,16 @@ Outros arquivos de configuração relevantes:
 - [.env.example](.env.example) — exemplo das variáveis de ambiente, sem credenciais reais.
 - [.dockerignore](.dockerignore) e [.gitignore](.gitignore) — regras de exclusão de arquivos.
 
-## 👥 Equipe de desenvolvimento
+## 👥 Equipe e divisão de responsabilidades
 
-| Integrante | Responsabilidade |
+A divisão abaixo apresenta a responsabilidade principal atribuída a cada integrante na implementação dos requisitos técnicos. Ela não significa que os integrantes tenham atuado exclusivamente nessas partes ou deixado de colaborar nas demais.
+
+| Integrante | Responsabilidade principal |
 |---|---|
-| Murilo | Docker e infraestrutura |
-| Miguel | Desenvolvimento e configuração dos backups |
-| Caio | Automação, Cron e integração com Google Drive |
-| Wilson | Restauração, documentação e testes |
+| Murilo | R1–R6 — infraestrutura Docker, serviços, rede, portas, volumes, proteção das credenciais e política de reinicialização. |
+| Miguel | R7 — implementação do backup completo e política de retenção. |
+| Caio | R8–R9 — agendamento automático com Cron e integração/envio dos backups ao Google Drive com rclone. |
+| Wilson | R10 — restauração completa do sistema e validação da recuperação dos dados e arquivos de mídia. |
 
 ## 🎓 Instituição
 
