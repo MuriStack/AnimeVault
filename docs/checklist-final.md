@@ -13,8 +13,10 @@
 - [x] R9 — Envio real ao Google Drive confirmado pelo rclone.
 - [x] R10 — Cenário B documentado com dados e imagens antes/depois.
 
-## Evidências no repositório
+## Documentação e evidências
 
+- [x] Equipe e matrículas registradas em docs/modelo-entrega.md.
+- [x] Saídas dos terminais transcritas no modelo de entrega.
 - [x] Ambiente: evidencias/ambiente/prints/
 - [x] Backup: evidencias/backup/prints/
 - [x] Cron: evidencias/cron/
@@ -23,11 +25,9 @@
 
 ## Pendências administrativas
 
-- [ ] Preencher as matrículas em docs/modelo-entrega.md.
 - [ ] Compartilhar a pasta backups-animelist com o professor como leitor.
 - [ ] Inserir o link de compartilhamento no modelo de entrega.
-- [ ] Enviar o modelo pelo canal indicado pelo professor.
-- [ ] Confirmar a divisão e a ordem das falas com todos os integrantes.
+- [ ] Revisar o documento final e enviar por e-mail ao professor.
 
 ## Observações importantes
 
